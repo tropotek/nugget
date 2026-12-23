@@ -7,6 +7,10 @@
 set -eu
 cd /app
 
+# A power cut can leave these caches empty, and Laravel then dies on every start, before it could
+# rebuild them. Drop them first; `artisan optimize` below writes them again.
+rm -f bootstrap/cache/config.php bootstrap/cache/events.php bootstrap/cache/routes-v7.php
+
 as_app() { su-exec app "$@"; }
 
 DATA=/app/data
