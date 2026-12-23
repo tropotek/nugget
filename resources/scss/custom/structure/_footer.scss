@@ -28,6 +28,18 @@
     }
 }
 
+// Anchor the footer to .content-page rather than <html>, so it tracks content
+// that loads after the page (browsers don't always re-lay out <html>-anchored
+// absolute elements). .content-page already sits beside the sidebar, so the
+// sidebar-width `left` offsets below (some !important) must be reset.
+.content-page {
+    position: relative;
+}
+
+html body .content-page > .footer {
+    left: 0 !important;
+}
+
 .footer-alt {
     left: 0 !important;
     text-align: center;
